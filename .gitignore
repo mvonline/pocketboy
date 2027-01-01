@@ -1,0 +1,6 @@
+/target
+# Never commit ROMs, saves or save states
+*.gb
+*.gbc
+*.sav
+*.pbstate*
