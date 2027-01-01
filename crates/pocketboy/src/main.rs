@@ -163,7 +163,7 @@ impl App {
                 egui::Key::ArrowDown,
                 egui::Key::X,
                 egui::Key::Z,
-                egui::Key::ShiftRight,
+                egui::Key::Tab,
                 egui::Key::Enter,
             ],
             rebinding: None,
@@ -265,7 +265,8 @@ impl App {
     }
 
     fn load_state(&mut self) {
-        if let (Some(gb), Some(path)) = (&mut self.gb, self.state_path()) {
+        let path = self.state_path();
+        if let (Some(gb), Some(path)) = (&mut self.gb, path) {
             match std::fs::read(&path) {
                 Ok(data) => match gb.load_state(&data) {
                     Ok(()) => {
@@ -348,9 +349,9 @@ impl App {
         // Run-ahead: clone via save state, run extra frames, show that
         // frame, then restore. Cuts input latency by 1–2 frames.
         if self.run_ahead > 0 && !self.paused {
+            let buttons = self.current_buttons(ctx);
             if let Some(gb) = &mut self.gb {
                 let saved = gb.save_state();
-                let buttons = self.current_buttons(ctx);
                 gb.set_buttons(buttons);
                 for _ in 0..self.run_ahead {
                     gb.run_frame();
@@ -413,7 +414,7 @@ impl eframe::App for App {
 
         egui::TopBottomPanel::top("menu").show(ctx, |ui| {
             ui.horizontal(|ui| {
-                if ui.button("📂 Open ROM…").clicked() {
+                if ui.button("Open ROM…").clicked() {
                     if let Some(path) = rfd::FileDialog::new()
                         .add_filter("Game Boy ROM", &["gb", "gbc"])
                         .pick_file()
@@ -421,7 +422,7 @@ impl eframe::App for App {
                         self.open_path(path);
                     }
                 }
-                if ui.button("▶ Demo").clicked() {
+                if ui.button("Demo").clicked() {
                     self.load_rom_bytes(pocketboy_core::demo::demo_rom(), None);
                 }
                 ui.separator();
@@ -446,7 +447,7 @@ impl eframe::App for App {
                     self.load_state();
                 }
                 ui.separator();
-                egui::ComboBox::from_label("Palette")
+                egui::ComboBox::from_id_salt("palette")
                     .selected_text(self.palette.label())
                     .show_ui(ui, |ui| {
                         for p in [
@@ -458,7 +459,7 @@ impl eframe::App for App {
                             ui.selectable_value(&mut self.palette, p, p.label());
                         }
                     });
-                egui::ComboBox::from_label("Scale")
+                egui::ComboBox::from_id_salt("scale")
                     .selected_text(if self.scale == 0 {
                         "Auto".to_string()
                     } else {
@@ -470,11 +471,11 @@ impl eframe::App for App {
                             ui.selectable_value(&mut self.scale, s, format!("{s}×"));
                         }
                     });
-                egui::ComboBox::from_label("Run-ahead")
-                    .selected_text(format!("{} frame(s)", self.run_ahead))
+                egui::ComboBox::from_id_salt("run_ahead")
+                    .selected_text(format!("Run-ahead: {}", self.run_ahead))
                     .show_ui(ui, |ui| {
                         for n in 0..=2 {
-                            ui.selectable_value(&mut self.run_ahead, n, format!("{n}"));
+                            ui.selectable_value(&mut self.run_ahead, n, format!("{n} frame(s)"));
                         }
                     });
                 ui.separator();
@@ -566,7 +567,7 @@ fn main() -> eframe::Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([1020.0, 720.0])
+            .with_inner_size([1120.0, 740.0])
             .with_title("pocketboy"),
         ..Default::default()
     };

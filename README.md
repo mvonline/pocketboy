@@ -69,7 +69,7 @@ libraries (Debian/Ubuntu: `libasound2-dev libxkbcommon-dev libwayland-dev`).
 | D-pad | Arrow keys |
 | A | X |
 | B | Z |
-| Select | Right Shift |
+| Select | Tab |
 | Start | Enter |
 | Pause | P |
 | Save / load state | F5 / F8 |
