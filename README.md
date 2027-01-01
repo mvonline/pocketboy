@@ -7,7 +7,7 @@ yourself (for example homebrew, or dumps of cartridges you own). A tiny
 built-in demo screen (generated in code, see
 `crates/pocketboy-core/src/demo.rs`) lets you try it without any ROM at all.
 
-![pocketboy running its built-in demo](docs/screenshot.png)
+![pocketboy running its built-in demo](docs/screenshot.svg)
 
 ## Features
 

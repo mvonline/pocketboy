@@ -15,7 +15,7 @@ and to say plainly where it is not yet cycle-exact.
   (run → save → run → load → rerun gives an identical frame hash), rewind,
   and CGB VRAM/WRAM banking.
 - The built-in demo (hand-assembled in `demo.rs`) renders its title screen
-  and moving sprite; see `docs/screenshot.png`.
+  and moving sprite; see `docs/screenshot.svg`.
 
 ## What is NOT verified yet
 
